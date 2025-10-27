@@ -26,10 +26,11 @@ def actualizar_tasas(ruta):
     with open(ruta, "r+") as archivo:
         tasas = json.load(archivo)
         for moneda in tasas["USD"]:
-            tasas["USD"][moneda] *= 0.98 + (0.04 * random.random())
+            tasas["USD"][moneda] = round(tasas["USD"][moneda] * (0.98 + (0.04 * random.random())), 2)
         tasas["actualizacion"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         archivo.seek(0)
         json.dump(tasas, archivo, indent=2)
+        archivo.truncate()
 
 # Ejemplo de uso
 if __name__ == "__main__":
